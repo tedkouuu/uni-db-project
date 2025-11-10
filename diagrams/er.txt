@@ -1,0 +1,100 @@
+erDiagram
+    CUSTOMER {
+        int customer_id PK
+        string first_name
+        string last_name
+        string email UK
+        string phone
+        datetime created_at
+    }
+
+    ADDRESS {
+        int address_id PK
+        int customer_id FK
+        string street
+        string city
+        string postal_code
+        string country
+        boolean is_default
+    }
+
+    CATEGORY {
+        int category_id PK
+        string name
+        string description
+    }
+
+    PRODUCT {
+        int product_id PK
+        int category_id FK
+        string name
+        string description
+        decimal unit_price
+        int quantity_in_stock
+        boolean is_active
+        datetime created_at
+    }
+
+    PRODUCT_PRICE_HISTORY {
+        int price_history_id PK
+        int product_id FK
+        datetime valid_from
+        decimal unit_price
+    }
+
+    CUSTOMER_ORDER {
+        int order_id PK
+        int customer_id FK
+        int shipping_address_id FK
+        datetime order_date
+        string status
+        decimal total_amount
+    }
+
+    ORDER_ITEM {
+        int order_item_id PK
+        int order_id FK
+        int product_id FK
+        int quantity
+        decimal unit_price
+        decimal line_total
+    }
+
+    PAYMENT {
+        int payment_id PK
+        int order_id FK
+        datetime payment_date
+        decimal amount
+        string method
+        string status
+        string transaction_ref
+    }
+
+    STAFF_USER {
+        int staff_id PK
+        string username UK
+        string full_name
+        string role
+    }
+
+    AUDIT_LOG {
+        int audit_id PK
+        int staff_id FK
+        string entity_type
+        int entity_id
+        string action
+        datetime action_date
+        string old_value
+        string new_value
+    }
+
+    %% Връзки
+    CUSTOMER ||--o{ ADDRESS : has
+    CUSTOMER ||--o{ CUSTOMER_ORDER : places
+    ADDRESS ||--o{ CUSTOMER_ORDER : used_for
+    CATEGORY ||--o{ PRODUCT : contains
+    PRODUCT ||--o{ PRODUCT_PRICE_HISTORY : has
+    CUSTOMER_ORDER ||--o{ ORDER_ITEM : contains
+    PRODUCT ||--o{ ORDER_ITEM : includes
+    CUSTOMER_ORDER ||--o{ PAYMENT : has
+    STAFF_USER ||--o{ AUDIT_LOG : makes
